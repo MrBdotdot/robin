@@ -92,6 +92,11 @@ export default {
           DEFAULT: "hsl(var(--forfeit))",
           foreground: "hsl(var(--forfeit-foreground))",
         },
+        // Shared design system: team colors + reserved signals
+        "side-a": "hsl(var(--side-a))",
+        "side-b": "hsl(var(--side-b))",
+        alert: "hsl(var(--alert))",
+        success: "hsl(var(--success))",
       },
       borderRadius: {
         lg: "var(--radius)",
