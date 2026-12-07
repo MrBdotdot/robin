@@ -50,6 +50,13 @@
     --scheduled-foreground: 0 0% 100%;  /* 5.8:1 */
     --forfeit: 12 85% 55%;          /* Exuberant Orange */
     --forfeit-foreground: 0 0% 12%; /* 6.5:1 */
+
+    /* Shared with ScoreCaller + the LED board (Round Robin design system).
+       Team colors follow the team, not the court side. Text-safe on cream. */
+    --side-a: 248 65% 60%;          /* Blue Violet — 4.7:1 on cream */
+    --side-b: 12 85% 40%;           /* deep Exuberant Orange — 5.1:1 */
+    --alert: 0 85% 45%;             /* missed voice call only */
+    --success: 145 60% 30%;         /* board connected, call applied */
   }
 
   .dark {
@@ -82,6 +89,11 @@
     --scheduled-foreground: 0 0% 9%;
     --forfeit: 12 85% 60%;
     --forfeit-foreground: 0 0% 9%;
+
+    --side-a: 75 85% 60%;           /* Sun Glare lime, as on the phone + board */
+    --side-b: 248 70% 70%;          /* Blue Violet */
+    --alert: 0 90% 55%;
+    --success: 145 60% 50%;
   }
 }
 
