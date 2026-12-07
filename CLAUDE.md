@@ -15,7 +15,7 @@ These notes exist so a fresh Claude session can pick up work without re-reading 
 - Vitest for unit tests (added in Phase 2; `npm run test` / `npm run test:run`)
 - One Edge Function at `supabase/functions/send-invite/` (Resend integration for invite emails)
 
-Every mutation is a direct Supabase call from the browser, gated by RLS. The only server-side code is the `send-invite` Edge Function.
+Every mutation is a direct Supabase call from the browser, gated by RLS. The only server-side code is the `send-invite` Edge Function and the security-definer RPCs in `migrations/`.
 
 ## Routes / page map
 
@@ -53,6 +53,11 @@ Database lives in Supabase under the `rr_` prefix. Hand-typed in `src/types/data
 - `rr_memberships` — one row per signed-in human. `role` is `admin` / `organizer` / `participant`
 - `rr_invites` — pending and accepted invites. Token-as-capability for redemption
 - `rr_event_collaborators` — per-event organizer assignment (existence of row = can score that event)
+
+### Scoreboard feed (migration-008)
+
+- `rr_court_links` — a token per (event, court) that lets the ScoreCaller phone read that court's matches and post live scores via `board_get_court` / `board_post_score`. Full contract in `docs/scoreboard-feed.md`.
+- `rr_matches.live_score` is the board's provisional score; `scores` stays the organizer's. A trigger sets `board_locked` on any organizer write to score/winner/status, so **the organizer always wins**. `release_match_to_board()` undoes the lock.
 
 ### Phase 2 SQL helpers / RPCs
 
@@ -148,6 +153,7 @@ The `migrations/` folder now exists at the repo root. From Phase 2 onward, all m
 | `migration-005-rls-tighten.sql` | RLS policies for the three-role model | yes | yes (with `rr_series_ratings` policies skipped since the table doesn't exist) |
 | `migration-006-rename-scorekeeper-to-organizer.sql` | Role rename | yes | yes |
 | `migration-007-invite-dedup-and-member-check.sql` | Partial unique index on pending invites + trigger rejecting invites for existing members | yes | yes |
+| `migration-008-scoreboard-court-feed.sql` | `rr_court_links`, `rr_matches.live_score` / `board_locked`, scoreboard RPCs (see `docs/scoreboard-feed.md`) | yes | **not yet** |
 
 D3 is partially shipped: new migrations are tracked, but 001/002/003 still live in old session output. Backfilling them remains a polish item.
 
