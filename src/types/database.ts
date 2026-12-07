@@ -167,6 +167,14 @@ export interface MatchRow {
   completed_at: string | null;
   created_at: string;
   updated_at: string;
+  /** Provisional score pushed by a linked scoreboard (migration-008).
+   *  Optional because rows loaded before the migration won't have it.
+   *  Parse with `parseLiveScore()` from `@/lib/boardFeed`. */
+  live_score?: unknown;
+  live_updated_at?: string | null;
+  /** True once an organizer has written score/winner/status; the board
+   *  can't post to the match until it's released. */
+  board_locked?: boolean;
 }
 
 /**
@@ -284,3 +292,33 @@ export interface EventCollaborator {
   granted_at: string;
 }
 
+
+// =========================================================================
+// Scoreboard feed (migration-008) — ScoreCaller / LED board link
+// =========================================================================
+
+/** A court-scoped capability. Whoever holds `token` can read that court's
+ *  matches and post live scores to them, nothing else. */
+export interface CourtLink {
+  id: string;
+  event_id: string;
+  court: number;
+  token: string;
+  created_by: string | null;
+  created_at: string;
+  last_used_at: string | null;
+  revoked_at: string | null;
+}
+
+/** Shape of rr_matches.live_score as written by board_post_score. */
+export interface LiveScore {
+  side_a: number;
+  side_b: number;
+  serving_side: "a" | "b" | null;
+  server_number: 1 | 2 | null;
+  game_over: boolean;
+  seq: number | null;
+  device_id: string | null;
+  link_id: string | null;
+  updated_at: string;
+}

@@ -2,6 +2,7 @@ import { Check, Clock, Flag, Pencil } from "lucide-react";
 import type { MatchRow, MatchStatus } from "@/types/database";
 import type { Player } from "@/types/database";
 import { cn } from "@/lib/utils";
+import { displayLiveScore } from "@/lib/boardFeed";
 import { Badge } from "@/components/ui/badge";
 
 interface MatchCardProps {
@@ -24,6 +25,10 @@ export function MatchCard({ match, playersById, onClick, isUpNext }: MatchCardPr
     match.status === "forfeit_a" ||
     match.status === "forfeit_b" ||
     match.status === "walkover";
+
+  // Provisional score from a linked scoreboard. Hidden as soon as the
+  // organizer has entered or edited the score.
+  const live = displayLiveScore(match);
 
   const winA = match.winner_side === "a";
   const winB = match.winner_side === "b";
@@ -52,14 +57,14 @@ export function MatchCard({ match, playersById, onClick, isUpNext }: MatchCardPr
           name={sideAName}
           isWinner={winA}
           isCompleted={isCompleted}
-          score={extractSideScore(match, "a")}
+          score={live ? String(live.side_a) : extractSideScore(match, "a")}
         />
         <div className="text-xs font-medium text-muted-foreground">vs</div>
         <SideRow
           name={sideBName}
           isWinner={winB}
           isCompleted={isCompleted}
-          score={extractSideScore(match, "b")}
+          score={live ? String(live.side_b) : extractSideScore(match, "b")}
         />
       </div>
 
